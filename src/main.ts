@@ -67,7 +67,6 @@ function drawFlower(canvas: HTMLCanvasElement, type: number) {
       ctx.ellipse(cx + Math.cos(a) * 105, cy + Math.sin(a) * 105, 12, 5, a, 0, Math.PI * 2); ctx.fill();
     }
   }
-
   if (type === 1) {
     ctx.strokeStyle = "#2d6a2d"; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(cx, H); ctx.quadraticCurveTo(cx - 40, H - 180, cx, cy + 80); ctx.stroke();
@@ -89,7 +88,6 @@ function drawFlower(canvas: HTMLCanvasElement, type: number) {
       ctx.beginPath(); ctx.arc(fx, fy, 6, 0, Math.PI * 2); ctx.fill();
     }
   }
-
   if (type === 2) {
     ctx.strokeStyle = "#2e7d32"; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(cx, H); ctx.lineTo(cx, cy); ctx.stroke();
@@ -106,7 +104,6 @@ function drawFlower(canvas: HTMLCanvasElement, type: number) {
       ctx.beginPath(); ctx.arc(cx + (Math.random() - 0.5) * 150, cy + (Math.random() - 0.5) * 150, 2.5, 0, Math.PI * 2); ctx.fill();
     }
   }
-
   if (type === 3) {
     ctx.strokeStyle = "#2e7d32"; ctx.lineWidth = 7;
     ctx.beginPath(); ctx.moveTo(cx, H); ctx.lineTo(cx, cy + 20); ctx.stroke();
@@ -119,7 +116,6 @@ function drawFlower(canvas: HTMLCanvasElement, type: number) {
       ctx.bezierCurveTo(65, -200, 65, -70, 0, 0); ctx.fill(); ctx.restore();
     });
   }
-
   if (type === 4) {
     ctx.strokeStyle = "#1b5e20"; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(cx, H); ctx.quadraticCurveTo(cx + 20, H - 180, cx, cy + 70); ctx.stroke();
@@ -177,12 +173,25 @@ function render() {
         <p style="font-size:19px;font-weight:bold;color:#ff80ab;margin-top:8px;line-height:1.4">"${f.punch}"</p>
         <p style="color:#ddd;margin-top:8px;line-height:1.5">${f.msg}</p>
       </div>
+      ${index === 4 ? `
+      <div style="background:linear-gradient(135deg,#ff1744,#ff80ab);border-radius:18px;padding:20px;max-width:520px;text-align:center;width:100%;margin-top:16px;color:white">
+        <div style="font-size:24px">💌 Ek Chhota Sa Note</div>
+        <p style="margin-top:10px;line-height:1.6;font-size:16px">
+          Hey Cutie,<br><br>
+          Ye saare phool maine apne haath se nahi, code se banaye hain.<br>
+          Isliye <b>ye phool kabhi bhi murjhayenge nahi,</b><br>
+          jaise tumhari smile hamesha aisi hi khilti rahe.<br><br>
+          Jab bhi mood off ho, ye page khol lena,<br>
+          ye phool fir se khil jayenge, sirf tumhare liye. 🌹✨<br><br>
+          <span style="font-size:14px;opacity:0.9">- Tumhara wala 💖</span>
+        </p>
+      </div>
+      ` : ``}
       <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
         <button id="prev" style="background:white;color:black;border:none;padding:10px 18px;border-radius:25px;font-weight:bold;cursor:pointer">⬅️ Pehle</button>
         <span style="letter-spacing:4px">${FLOWERS.map((_, i) => i === index ? "●" : "○").join(" ")}</span>
         <button id="next" style="background:#ff1744;color:white;border:none;padding:10px 18px;border-radius:25px;font-weight:bold;cursor:pointer">${index === 4 ? "Phir Se Dekho 🔁" : "Agla ➡️"}</button>
       </div>
-      ${index === 4 ? `<p style="color:#ff80ab;margin-top:12px">Ye phool kabhi murjhayenge nahi, kyuki ye code se bane hain ✨<br>Aur tum bhi hamesha aisi hi khilti raho.</p>` : ``}
     </div>
   `;
   const canvas = document.getElementById("c") as HTMLCanvasElement;
