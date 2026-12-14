@@ -1,0 +1,9 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+.landing { min-height: 100vh; background: pink; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 15px; }
+.landing h1 { color: #c2185b; font-size: 38px; }
+.gift { font-size: 100px; cursor: pointer; }
+button { background: #ff1744; color: white; border: none; padding: 12px 25px; border-radius: 25px; font-size: 18px; cursor: pointer; }
+.gallery { min-height: 100vh; background: black; color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; text-align: center; padding: 20px; }
+.big-flower { font-size: 150px; }
+.btns { display: flex; gap: 10px; }
+.btns button { background: white; color: black; }
